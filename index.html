@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free 2027 Etsy Fee &amp; Profit Calculator | SellerLedger</title>
+<meta name="description" content="Free instant Etsy fee, profit margin, break-even, and Offsite Ads calculator for 2027. Upgrade to the full SellerLedger Bookkeeping &amp; Tax Kit ($19 once).">
+<style>
+  :root { --navy:#1B3A4B; --navy-d:#122835; --teal:#2C5E73; --amber:#D97736; --sage:#1E7F5C; --sage-bg:#E8F5EE; --rose:#B9382C; --bg:#F4F7F9; --border:#CBD5E1; --text:#1E293B; --muted:#64748B; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { background:linear-gradient(135deg,var(--navy-d),var(--navy)); color:#fff; padding:42px 20px 36px; border-bottom:5px solid var(--amber); text-align:center; }
+  header .tag { display:inline-block; background:rgba(217,119,54,0.22); border:1px solid #F09C56; color:#FDE6CC; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.08em; padding:5px 13px; border-radius:99px; margin-bottom:14px; }
+  header h1 { margin:0 auto 10px; max-width:760px; font-size:clamp(28px,4.5vw,44px); line-height:1.12; letter-spacing:-0.025em; }
+  header p { margin:0 auto; max-width:640px; font-size:16px; color:#DCE6EC; }
+  main { max-width:1080px; margin:-18px auto 60px; padding:0 18px; }
+  .card { background:#fff; border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:24px; box-shadow:0 6px 24px rgba(15,23,42,0.06); }
+  .calc-grid { display:grid; grid-template-columns:1.05fr 0.95fr; gap:24px; }
+  @media(max-width:780px){ .calc-grid{ grid-template-columns:1fr; } }
+  .inputs { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  @media(max-width:520px){ .inputs{ grid-template-columns:1fr; } }
+  label { display:block; font-size:12px; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  input, select { width:100%; padding:9px 11px; border:1px solid #93B4DC; background:#EAF2FB; border-radius:7px; font-size:14px; color:#0B4F8C; font-weight:600; }
+  input:focus, select:focus { outline:2px solid var(--amber); border-color:var(--amber); }
+  .results { background:#F8FAFC; border:1px solid var(--border); border-radius:10px; padding:18px; }
+  .big-kpi { background:var(--sage-bg); border:1px solid #86EFAC; border-left:5px solid var(--sage); border-radius:9px; padding:14px 16px; margin-bottom:14px; }
+  .big-kpi.loss { background:#FDECEC; border-color:#FCA5A5; border-left-color:var(--rose); }
+  .big-kpi .l { font-size:11.5px; font-weight:700; color:var(--muted); text-transform:uppercase; }
+  .big-kpi .v { font-size:34px; font-weight:800; color:var(--sage); line-height:1.15; margin-top:2px; }
+  .big-kpi.loss .v { color:var(--rose); }
+  .row { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #E2E8F0; font-size:13.5px; }
+  .row:last-child { border:none; }
+  .row .fee { color:var(--rose); font-weight:600; }
+  .rec-box { margin-top:12px; background:#FEF6E7; border:1px solid #FCD34D; border-radius:8px; padding:11px 13px; font-size:13px; color:#784510; }
+  .upsell { background:linear-gradient(135deg,var(--navy-d),var(--navy)); color:#fff; border-radius:14px; padding:32px 28px; display:grid; grid-template-columns:1.25fr 0.75fr; gap:28px; align-items:center; }
+  @media(max-width:780px){ .upsell{ grid-template-columns:1fr; } }
+  .upsell h2 { margin:0 0 10px; font-size:28px; line-height:1.18; }
+  .upsell h2 span { color:#F5A362; }
+  .checklist { list-style:none; padding:0; margin:14px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:8px 14px; font-size:14px; color:#ECFDF5; }
+  @media(max-width:520px){ .checklist{ grid-template-columns:1fr; } }
+  .cta-box { background:#fff; color:var(--text); border-radius:12px; padding:22px; text-align:center; }
+  .cta-price { font-size:44px; font-weight:800; color:var(--navy); line-height:1; }
+  .cta-sub { font-size:12.5px; color:var(--muted); margin:6px 0 16px; }
+  .btn-buy { display:block; background:var(--amber); color:#fff; text-decoration:none; font-size:16px; font-weight:800; padding:13px 20px; border-radius:9px; transition:.15s; }
+  .btn-buy:hover { filter:brightness(1.06); }
+  .cta-meta { font-size:11.5px; color:var(--muted); margin-top:10px; }
+  .comp { width:100%; border-collapse:collapse; font-size:13.5px; margin-top:10px; }
+  .comp th { background:var(--navy); color:#fff; padding:10px 12px; text-align:left; }
+  .comp td { padding:9px 12px; border-bottom:1px solid #E2E8F0; }
+  .comp tr:nth-child(even) td { background:#F8FAFC; }
+  details { border-bottom:1px solid #E2E8F0; padding:11px 0; }
+  summary { font-weight:700; color:var(--navy); cursor:pointer; font-size:14.5px; }
+  details p { margin:8px 0 0; color:#475569; font-size:13.5px; }
+  footer { text-align:center; font-size:12px; color:var(--muted); padding:0 18px 34px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">Free Tool &bull; 100% Private (Runs in Browser)</div>
+  <h1>Free 2027 Etsy Fee &amp; Profit Calculator</h1>
+  <p>Instantly calculate listing, transaction, payment processing, regulatory, and Offsite Ads fees — plus the exact retail price you need to hit your target profit margin.</p>
+</header>
+
+<main>
+  <section class="card">
+    <div class="calc-grid">
+      <div>
+        <h2 style="margin:0 0 14px;color:var(--navy);font-size:18px;">Enter Your Order Details</h2>
+        <div class="inputs">
+          <div><label for="price">Item Sale Price</label><input id="price" type="number" step="0.01" min="0" value="38.00"></div>
+          <div><label for="shipCharged">Shipping Charged to Buyer</label><input id="shipCharged" type="number" step="0.01" min="0" value="7.50"></div>
+          <div><label for="materials">Materials + Packaging Cost</label><input id="materials" type="number" step="0.01" min="0" value="8.30"></div>
+          <div><label for="shipPaid">Actual Shipping Label Paid</label><input id="shipPaid" type="number" step="0.01" min="0" value="6.40"></div>
+          <div><label for="labor">Labor Cost (hrs &times; rate)</label><input id="labor" type="number" step="0.01" min="0" value="7.70"></div>
+          <div><label for="country">Processing Fee Region</label>
+            <select id="country">
+              <option value="0.03,0.25,0.00,$">US (3.0% + $0.25)</option>
+              <option value="0.04,0.20,0.0032,£">UK (4.0% + &pound;0.20 + reg)</option>
+              <option value="0.03,0.25,0.00,CA$">Canada (3.0% + CA$0.25)</option>
+              <option value="0.04,0.30,0.004,€">EU / Select (4.0% + &euro;0.30 + reg)</option>
+              <option value="0.05,0.30,0.00,₹">India Intl (5.0% + fixed)</option>
+            </select>
+          </div>
+          <div><label for="offsite">Offsite Ads Attribution</label>
+            <select id="offsite">
+              <option value="0">No Offsite Ad (0%)</option>
+              <option value="0.12">High-Volume Shop (12%)</option>
+              <option value="0.15">Standard Shop (15%)</option>
+            </select>
+          </div>
+          <div><label for="targetMargin">Target Net Margin (%)</label><input id="targetMargin" type="number" step="1" min="0" max="85" value="30"></div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div id="kpiBox" class="big-kpi">
+          <div class="l">Real Net Profit Per Order</div>
+          <div class="v" id="outProfit">$0.00</div>
+          <div style="font-size:12.5px;color:var(--muted);" id="outMargin">0.0% net margin on buyer total</div>
+        </div>
+        <div class="row"><span>Total Paid by Buyer</span><strong id="outGross">$0.00</strong></div>
+        <div class="row"><span>Listing Fee ($0.20)</span><span class="fee" id="outList">-$0.00</span></div>
+        <div class="row"><span>Transaction Fee (6.5%)</span><span class="fee" id="outTx">-$0.00</span></div>
+        <div class="row"><span>Payment Processing Fee</span><span class="fee" id="outProc">-$0.00</span></div>
+        <div class="row"><span>Regulatory / Offsite Ads</span><span class="fee" id="outAds">-$0.00</span></div>
+        <div class="row"><span><strong>Total Platform Fees</strong></span><span class="fee" id="outFees"><strong>-$0.00 (0%)</strong></span></div>
+        <div class="row"><span>Direct Costs (Mat + Ship + Labor)</span><span id="outCost">-$0.00</span></div>
+        <div class="rec-box" id="outRec">To hit your target margin, price this item at <strong>$0.00</strong>.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="upsell">
+    <div>
+      <div style="color:#FDE6CC;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:8px;">Upgrade Your Full Shop Books</div>
+      <h2>Love the calculator? Get <span>SellerLedger 2027</span> — the complete bookkeeping &amp; tax kit.</h2>
+      <p style="margin:0;color:#DCE6EC;font-size:15px;">Stop tracking one order at a time. Turn messy monthly Etsy CSV statements into tax-ready P&amp;L books, 25-SKU pricing, and IRS Schedule C prep in 5 minutes — without paying $20–$35/month for accounting software.</p>
+      <ul class="checklist">
+        <li>&#10003; Excel + Google Sheets Workbook (8 tabs)</li>
+        <li>&#10003; 100% Offline CSV Statement Cleaner</li>
+        <li>&#10003; Protected Unbreakable Formulas</li>
+        <li>&#10003; Demo + Clean 2027 Editions</li>
+        <li>&#10003; IRS Schedule C + Q1–Q4 Tax Reserve</li>
+        <li>&#10003; Illustrated Quick-Start PDF Guide</li>
+      </ul>
+    </div>
+    <div class="cta-box">
+      <div style="font-size:12px;font-weight:700;color:var(--sage);text-transform:uppercase;margin-bottom:6px;">One-Time Payment &bull; Lifetime Access</div>
+      <div class="cta-price">$19</div>
+      <div class="cta-sub">Instant digital download (ZIP kit)<br>Compare: $240–$420/yr for accounting SaaS</div>
+      <!-- CHECKOUT_URL_PLACEHOLDER: Replace href with live Dodo Payments / Gumroad checkout URL once seller KYC/auth is complete -->
+      <a id="buyBtn" class="btn-buy" href="#checkout-notice" onclick="document.getElementById('checkout-notice').style.display='block';">Get SellerLedger 2027 &mdash; $19</a>
+      <div id="checkout-notice" style="display:none;margin-top:10px;padding:9px 11px;background:#FEF6E7;border:1px solid #FCD34D;border-radius:7px;font-size:12px;color:#784510;text-align:left;"><strong>Instant Checkout Opening Soon:</strong> Use the free calculator above anytime — payment link is being finalized.</div>
+      <div class="cta-meta">Works on Mac, Windows &amp; Chromebook &bull; Multi-currency</div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:24px;">
+    <h2 style="margin:0 0 12px;color:var(--navy);font-size:20px;">Inside SellerLedger 2027 (Actual Product Previews)</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px;">
+      <figure style="margin:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;"><img src="assets/preview_01_dashboard.png" alt="SellerLedger Executive Dashboard" style="width:100%;display:block;"><figcaption style="padding:8px 10px;font-size:12px;color:var(--muted);">Executive Dashboard &amp; Fee Leakage Mix</figcaption></figure>
+      <figure style="margin:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;"><img src="assets/preview_02_csv_cleaner.png" alt="Offline Etsy CSV Statement Cleaner" style="width:100%;display:block;"><figcaption style="padding:8px 10px;font-size:12px;color:var(--muted);">100% Offline Browser CSV Statement Cleaner</figcaption></figure>
+      <figure style="margin:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;"><img src="assets/preview_03_pricing_calc.png" alt="25-SKU Algebraic Pricing Calculator" style="width:100%;display:block;"><figcaption style="padding:8px 10px;font-size:12px;color:var(--muted);">25-SKU Algebraic Offsite Ads Pricing</figcaption></figure>
+      <figure style="margin:0;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:#fff;"><img src="assets/preview_04_tax_schedule_c.png" alt="IRS Schedule C Tax Prep Summary" style="width:100%;display:block;"><figcaption style="padding:8px 10px;font-size:12px;color:var(--muted);">IRS Schedule C &amp; Q1&ndash;Q4 Tax Reserve</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:24px;">
+    <h2 style="margin:0 0 8px;color:var(--navy);font-size:20px;">Why Sellers Choose SellerLedger Over Generic Sheets &amp; SaaS</h2>
+    <table class="comp">
+      <tr><th>Feature</th><th>Generic $8 Sheet</th><th>$25/mo Accounting SaaS</th><th style="background:#1E7F5C;">SellerLedger ($19 Once)</th></tr>
+      <tr><td>Total Year-1 Cost</td><td>$8</td><td>$300/yr</td><td><strong>$19 once</strong></td></tr>
+      <tr><td>Offline CSV Statement Cleaner (no manual typing)</td><td>No</td><td>Cloud sync only</td><td><strong>Yes (100% private)</strong></td></tr>
+      <tr><td>Protected Formulas + Health Check</td><td>Rarely</td><td>N/A</td><td><strong>Yes</strong></td></tr>
+      <tr><td>Algebraic Offsite Ads Pricing (25 SKUs)</td><td>Basic</td><td>Partial</td><td><strong>Yes</strong></td></tr>
+      <tr><td>IRS Schedule C + Multi-Currency Switch</td><td>Rare</td><td>Yes</td><td><strong>Yes</strong></td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:0 0 6px;color:var(--navy);font-size:20px;">Frequently Asked Questions</h2>
+    <details><summary>Does this work in both Microsoft Excel and Google Sheets?</summary><p>Yes. SellerLedger uses only universal spreadsheet formulas — no macros, add-ins, or Excel-only functions.</p></details>
+    <details><summary>Is my financial CSV data safe in the CSV Cleaner?</summary><p>Yes. <code>Etsy_CSV_Cleaner.html</code> is a single local HTML file that runs 100% offline in your browser. Zero data is uploaded to any server.</p></details>
+    <details><summary>I accidentally break formulas in spreadsheets — will that happen here?</summary><p>All formula cells are locked without a frustrating password, while blue input cells are unlocked. The CSV Cleaner even gives you separate copy buttons so formula columns stay untouched, plus a live Health Check indicator.</p></details>
+    <details><summary>Does it work outside the United States (UK, Canada, EU, Australia, India)?</summary><p>Yes. Switch the currency symbol and adjust your country's processing fee rate inside the <code>2_Settings</code> tab.</p></details>
+  </section>
+</main>
+
+<footer>
+  <strong>SellerLedger</strong> &bull; Independent tool compatible with Etsy CSV exports; not affiliated with, endorsed by, or sponsored by Etsy, Inc.<br>
+  Fee estimates &amp; tax summaries are for informational bookkeeping organization only — not tax, legal, or accounting advice.
+</footer>
+
+<script>
+function calc() {
+  const price = parseFloat(document.getElementById('price').value) || 0;
+  const shipC = parseFloat(document.getElementById('shipCharged').value) || 0;
+  const mat = parseFloat(document.getElementById('materials').value) || 0;
+  const shipP = parseFloat(document.getElementById('shipPaid').value) || 0;
+  const labor = parseFloat(document.getElementById('labor').value) || 0;
+  const parts = document.getElementById('country').value.split(',');
+  const [pPct, pFix, rPct] = parts.slice(0, 3).map(Number);
+  const sym = parts[3] || '$';
+  const offPct = parseFloat(document.getElementById('offsite').value) || 0;
+  const targetM = (parseFloat(document.getElementById('targetMargin').value) || 0) / 100;
+
+  const gross = price + shipC;
+  const listFee = gross > 0 ? 0.20 : 0;
+  const txFee = gross * 0.065;
+  const procFee = gross > 0 ? (gross * pPct + pFix) : 0;
+  const regFee = gross * rPct;
+  const offFee = gross * offPct;
+  const totalFees = listFee + txFee + procFee + regFee + offFee;
+  const totalCost = mat + shipP + labor;
+  const profit = gross - totalFees - totalCost;
+  const margin = gross > 0 ? (profit / gross) * 100 : 0;
+  const feePct = gross > 0 ? (totalFees / gross) * 100 : 0;
+
+  const denom = 1 - (0.065 + pPct + rPct + offPct + targetM);
+  const recItem = denom > 0 ? Math.max(0, ((totalCost + 0.20 + pFix) / denom) - shipC) : null;
+
+  const fmt = n => n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  document.getElementById('outGross').textContent = sym + fmt(gross);
+  document.getElementById('outList').textContent = '-' + sym + fmt(listFee);
+  document.getElementById('outTx').textContent = '-' + sym + fmt(txFee);
+  document.getElementById('outProc').textContent = '-' + sym + fmt(procFee);
+  document.getElementById('outAds').textContent = '-' + sym + fmt(regFee + offFee);
+  document.getElementById('outFees').innerHTML = `<strong>-${sym}${fmt(totalFees)} (${feePct.toFixed(1)}%)</strong>`;
+  document.getElementById('outCost').textContent = '-' + sym + fmt(totalCost);
+  document.getElementById('outProfit').textContent = (profit < 0 ? '-' + sym : sym) + fmt(Math.abs(profit));
+  document.getElementById('outMargin').textContent = `${margin.toFixed(1)}% net margin on buyer total`;
+  document.getElementById('kpiBox').className = profit < 0 ? 'big-kpi loss' : 'big-kpi';
+  document.getElementById('outRec').innerHTML = recItem === null
+    ? 'Target margin + fees exceed 100%. Lower your target margin.'
+    : `To hit a <strong>${(targetM*100).toFixed(0)}% net margin</strong> (after all fees), price this item at <strong>${sym}${fmt(recItem)}</strong> (plus ${sym}${fmt(shipC)} shipping).`;
+}
+if (typeof document !== 'undefined') {
+  document.querySelectorAll('input,select').forEach(el => el.addEventListener('input', calc));
+  calc();
+}
+if (typeof module !== 'undefined' && module.exports) module.exports = { calc };
+</script>
+</body>
+</html>
